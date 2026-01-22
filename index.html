@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 1: 3D Gyroscope Loader - ENHANCED</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at center, #0a0e27 0%, #000000 100%);
+            font-family: 'Segoe UI', sans-serif;
+            perspective: 2000px;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+            animation: bgPulse 8s ease-in-out infinite;
+            filter: blur(60px);
+        }
+
+        @keyframes bgPulse {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: scale(1.5) rotate(180deg);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .title {
+            color: #00d4ff;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.8), 0 0 60px rgba(0, 212, 255, 0.5);
+            letter-spacing: 3px;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 20px rgba(0, 212, 255, 0.6), 0 0 40px rgba(0, 212, 255, 0.4);
+            }
+
+            50% {
+                text-shadow: 0 0 40px rgba(0, 212, 255, 1), 0 0 80px rgba(0, 212, 255, 0.7);
+            }
+        }
+
+        .gyroscope {
+            width: 400px;
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: gyroFloat 8s ease-in-out infinite, gyroTilt 12s ease-in-out infinite;
+        }
+
+        @keyframes gyroFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotateZ(0deg);
+            }
+
+            50% {
+                transform: translateY(-40px) rotateZ(180deg);
+            }
+        }
+
+        @keyframes gyroTilt {
+
+            0%,
+            100% {
+                transform: rotateX(0deg) rotateY(0deg);
+            }
+
+            33% {
+                transform: rotateX(15deg) rotateY(120deg);
+            }
+
+            66% {
+                transform: rotateX(-15deg) rotateY(240deg);
+            }
+        }
+
+        .ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-style: preserve-3d;
+            border-radius: 50%;
+            border: 4px solid;
+            filter: drop-shadow(0 0 25px currentColor);
+        }
+
+        .ring::before,
+        .ring::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: ringPulse 2s ease-in-out infinite;
+        }
+
+        .ring::after {
+            inset: -16px;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes ringPulse {
+
+            0%,
+            100% {
+                opacity: 0.2;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .ring-1 {
+            width: 320px;
+            height: 320px;
+            margin: -160px 0 0 -160px;
+            border-color: rgba(0, 212, 255, 0.9);
+            animation: rotateX1 5s linear infinite;
+        }
+
+        @keyframes rotateX1 {
+            from {
+                transform: rotateX(0deg) rotateZ(0deg) translateZ(80px);
+            }
+
+            to {
+                transform: rotateX(360deg) rotateZ(360deg) translateZ(80px);
+            }
+        }
+
+        .ring-2 {
+            width: 260px;
+            height: 260px;
+            margin: -130px 0 0 -130px;
+            border-color: rgba(168, 85, 247, 0.9);
+            animation: rotateY1 4s linear infinite reverse;
+        }
+
+        @keyframes rotateY1 {
+            from {
+                transform: rotateY(0deg) rotateX(45deg) translateZ(60px);
+            }
+
+            to {
+                transform: rotateY(360deg) rotateX(45deg) translateZ(60px);
+            }
+        }
+
+        .ring-3 {
+            width: 200px;
+            height: 200px;
+            margin: -100px 0 0 -100px;
+            border-color: rgba(236, 72, 153, 0.9);
+            animation: rotateZ1 3.5s linear infinite;
+        }
+
+        @keyframes rotateZ1 {
+            from {
+                transform: rotateZ(0deg) rotateY(60deg) translateZ(40px);
+            }
+
+            to {
+                transform: rotateZ(360deg) rotateY(60deg) translateZ(40px);
+            }
+        }
+
+        .ring-4 {
+            width: 140px;
+            height: 140px;
+            margin: -70px 0 0 -70px;
+            border-color: rgba(251, 191, 36, 0.9);
+            animation: rotateDiag 3s linear infinite reverse;
+        }
+
+        @keyframes rotateDiag {
+            from {
+                transform: rotateX(50deg) rotateY(0deg) rotateZ(0deg) translateZ(30px);
+            }
+
+            to {
+                transform: rotateX(50deg) rotateY(360deg) rotateZ(360deg) translateZ(30px);
+            }
+        }
+
+        .core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            margin: -30px 0 0 -30px;
+            background: radial-gradient(circle at 30% 30%, #fff 0%, rgba(0, 212, 255, 0.9) 40%, rgba(0, 150, 200, 1) 100%);
+            border-radius: 50%;
+            transform-style: preserve-3d;
+            animation: corePulse 2s ease-in-out infinite, coreSpin 10s linear infinite;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 1), 0 0 80px rgba(0, 212, 255, 0.7),
+                0 0 120px rgba(0, 212, 255, 0.5), inset 0 0 30px rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes corePulse {
+
+            0%,
+            100% {
+                transform: scale(1) translateZ(120px);
+                filter: brightness(1);
+            }
+
+            50% {
+                transform: scale(1.4) translateZ(150px);
+                filter: brightness(1.5);
+            }
+        }
+
+        @keyframes coreSpin {
+            from {
+                transform: rotateY(0deg) rotateX(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg) rotateX(360deg);
+            }
+        }
+
+        .energy-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #fff, #00d4ff);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.9);
+        }
+
+        .energy-particle:nth-child(6) {
+            animation: orbit1 3s linear infinite;
+        }
+
+        .energy-particle:nth-child(7) {
+            animation: orbit2 4s linear infinite;
+        }
+
+        .energy-particle:nth-child(8) {
+            animation: orbit3 5s linear infinite reverse;
+        }
+
+        .energy-particle:nth-child(9) {
+            animation: orbit4 3.5s linear infinite;
+        }
+
+        .energy-particle:nth-child(10) {
+            animation: orbit5 4.5s linear infinite reverse;
+        }
+
+        @keyframes orbit1 {
+            from {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotate(0deg) translateX(180px) translateZ(100px);
+            }
+
+            to {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotate(360deg) translateX(180px) translateZ(100px);
+            }
+        }
+
+        @keyframes orbit2 {
+            from {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotateY(0deg) translateX(160px) translateZ(-50px);
+            }
+
+            to {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotateY(360deg) translateX(160px) translateZ(-50px);
+            }
+        }
+
+        @keyframes orbit3 {
+            from {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotateX(60deg) rotate(0deg) translateX(140px) translateZ(70px);
+            }
+
+            to {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotateX(60deg) rotate(360deg) translateX(140px) translateZ(70px);
+            }
+        }
+
+        @keyframes orbit4 {
+            from {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotateZ(45deg) rotateX(0deg) translateY(120px) translateZ(40px);
+            }
+
+            to {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotateZ(45deg) rotateX(360deg) translateY(120px) translateZ(40px);
+            }
+        }
+
+        @keyframes orbit5 {
+            from {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotateY(90deg) rotate(0deg) translateX(100px) translateZ(-30px);
+            }
+
+            to {
+                top: 50%;
+                left: 50%;
+                margin: -3px;
+                transform: rotateY(90deg) rotate(360deg) translateX(100px) translateZ(-30px);
+            }
+        }
+
+        .info {
+            margin-top: 5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 2;
+        }
+
+        .tech-tags {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            border-radius: 20px;
+            color: #00d4ff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(0, 212, 255, 0.15);
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            color: #00d4ff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 212, 255, 0.3);
+            border-color: #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.5);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../index.html" class="back-btn">← Back</a>
+    <div class="container">
+        <h1 class="title">ENHANCED 3D GYROSCOPE</h1>
+        <div class="gyroscope">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <div class="ring ring-4"></div>
+            <div class="core"></div>
+            <div class="energy-particle"></div>
+            <div class="energy-particle"></div>
+            <div class="energy-particle"></div>
+            <div class="energy-particle"></div>
+            <div class="energy-particle"></div>
+        </div>
+        <div class="info">
+            <p><strong>ENHANCED:</strong> Multi-axis rotation with orbital particles & pulsing rings</p>
+            <p>Complex counter-rotation creating impossible parallax depth illusion</p>
+            <div class="tech-tags">
+                <span class="tag">Multi-Axis Rotation</span>
+                <span class="tag">Orbital Particles</span>
+                <span class="tag">Deep Z-Space</span>
+                <span class="tag">Preserve-3D</span>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
